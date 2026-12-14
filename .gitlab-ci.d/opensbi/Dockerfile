@@ -1,7 +1,8 @@
 #
 # Docker image to cross-compile OpenSBI firmware binaries
 #
-FROM ubuntu:18.04
+# Build toolchain only. Run the compiler with the workspace owner UID when mounting a source tree.
+FROM ubuntu:18.04@sha256:152dc042452c496007f07ca9127571cb9c29697f42acbfad72324b2bb2e43c98
 
 MAINTAINER Bin Meng <bmeng.cn@gmail.com>
 

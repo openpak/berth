@@ -17,6 +17,9 @@ concurrency:
 env:
   REGISTRY: ghcr.io
 
+permissions:
+  contents: read
+
 jobs:
   build-image:
     name: Build and Publish Image

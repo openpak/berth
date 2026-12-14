@@ -13,6 +13,9 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   push_to_ppa:
     name: Push to PPA Snapshot Branch

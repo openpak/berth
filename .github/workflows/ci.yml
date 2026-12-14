@@ -12,6 +12,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build
@@ -22,6 +25,6 @@ jobs:
   roswell:
     name: Roswell tests
     needs: build
-    uses: xemu-project/xemu-test/.github/workflows/test-roswell.yml@wheel-202610142116
+    uses: xemu-project/xemu-test/.github/workflows/test-roswell.yml@88f047ed64b13e5081bb64d6e2d38f121c7cef3a # wheel-202610142116
     with:
       xemu_build_configuration: release

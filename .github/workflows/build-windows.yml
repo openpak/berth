@@ -8,6 +8,9 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build for Windows (${{ matrix.arch }}, ${{ matrix.configuration }})
@@ -17,7 +20,7 @@ jobs:
         arch: [x86_64, arm64]
         configuration: [debug, release]
     container:
-      image: ghcr.io/xemu-project/xemu-win64-toolchain${{ matrix.arch == 'x86_64' && '-gcc:sha-2881edd' || ':sha-0d06ce8' }}
+      image: ghcr.io/xemu-project/xemu-win64-toolchain${{ matrix.arch == 'x86_64' && '-gcc:sha-2881edd@sha256:09fdc183a88b493bf3a98d0d00b03aca4d5a23e60cc08228d7752d3c3295e8b2' || ':sha-0d06ce8@sha256:e46b7f8ce550d76f43da1b68ba9cfb50574397b15590e704f84bbd1024cb0ccb' }}
     defaults:
       run:
         shell: bash

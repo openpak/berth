@@ -3,6 +3,9 @@ name: Update Website
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   update_website:
     runs-on: ubuntu-latest

@@ -3,6 +3,9 @@ name: Unit tests
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Run unit tests
